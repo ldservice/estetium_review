@@ -132,15 +132,9 @@ def conversation_tracking(text_message, user_id):
 
     return response
 
-
-@bot.message_handler(commands=["start", "help"])
+@bot.message_handler(commands=["start"])
 def start(message):
-    if message.text.startswith("/help"):
-        bot.reply_to(message, "/clear - Clears old "
-                              "conversations\nsend text to get replay\nsend voice to do voice"
-                              "conversation")
-    else:
-        bot.reply_to(message, """👋 Вітаємо в AI-асистенті клініки Estetium!
+    bot.send_message(message.chat.id, """👋 Вітаємо в AI-асистенті клініки Estetium!
 
 📝 Тут ви можете згенерувати відгук про лікаря за коротким описом ситуації.
 
@@ -153,6 +147,7 @@ def start(message):
 
 Дякуємо, що ви з нами!
 """)
+
 
 
 # Define a function to handle voice messages
