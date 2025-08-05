@@ -17,7 +17,7 @@ from langchain_community.embeddings import OpenAIEmbeddings
 load_dotenv()
 
 # Инициализация клиента OpenAI
-client = OpenAI(api_key=os.getenv("OPEN_AI_KEY"))
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 
 
@@ -32,7 +32,7 @@ TELEGRAM_BOT_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN')
 
 bot = telebot.TeleBot(TELEGRAM_BOT_TOKEN)
 
-OPENAI_API_KEY = os.getenv('OPEN_AI_KEY')
+OPENAI_API_KEY = os.getenv('OPENAI_API_KEY')
 MODEL_NAME = os.getenv('MODEL_NAME')
 
 embeddings = OpenAIEmbeddings(openai_api_key=OPENAI_API_KEY)
